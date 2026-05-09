@@ -54,7 +54,7 @@
    * Format: { [mevcutDurum]: { [karakterSınıfı]: sonrakiDurum } }
    *
    * Dikkat: Boşluklar (WS) bu tabloya girmez; tokenizer döngüsünde
-   * önceden filtrelenir → epsilon geçişi yoktur, DFA kuralı korunur.
+   * önceden filtrelenir.
    */
   const TRANSITIONS = {
     [S.START]: {
@@ -134,8 +134,7 @@
       const ch = source[i];
       const cc = classifyChar(ch);
 
-      /* Boşluk karakterleri: DFA'ya sokmadan atla
-         Bu sayede epsilon (ε) geçişi olmaz — DFA kuralı korunur */
+      /* Boşluk karakterleri: DFA'ya sokmadan atla */
       if (cc === "WS") {
         steps.push(makeStep(
           "skip", ch === "\n" ? "\\n" : ch === "\t" ? "\\t" : "·",
